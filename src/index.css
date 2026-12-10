@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #070709;
+    color: #f4f1ea;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kenBurnsPan {
+  0% {
+    transform: scale(1.06) translate3d(-2%, 0, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(2%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-2%, 0, 0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.22;
+  }
+  70% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ken-burns-pan {
+  animation: kenBurnsPan 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-marquee {
+  animation: marqueeScroll 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-light-sweep {
+  animation: lightSweep 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-ken-burns-pan,
+  .animate-marquee,
+  .animate-light-sweep {
+    animation: none !important;
+    transform: none !important;
+  }
+}

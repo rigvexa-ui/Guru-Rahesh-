@@ -1,0 +1,6 @@
+{
+  "name": "Guru Rahesh",
+  "description": "Cinematic teachings, 3D VR meditation sanctuary, animated wisdom quotes, and satsang schedule of Guru Rahesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
