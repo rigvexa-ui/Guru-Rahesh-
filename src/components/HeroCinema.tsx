@@ -100,101 +100,62 @@ export function HeroCinema({
   };
 
   return (
-    <section
-      id="hero"
-      className="relative overflow-hidden border-b border-white/[0.08] bg-[#070709] pt-20 pb-14 lg:pt-24 lg:pb-16"
-    >
-      {/* Atmospheric golden blessing VFX behind the hero stage */}
-      <VfxCanvasOverlay intensity="subtle" tone="amber" className="opacity-65" />
+    <section id="hero" className="relative border-b border-white/[0.08] bg-[#070709]">
+      {/* Full-Screen Edge-to-Edge Zoomed Blessing Short Video Stage */}
+      <div className="short-cover-stage relative h-[100svh] min-h-[580px] w-full overflow-hidden bg-[#070709]">
+        {/* Immediate full-bleed Short poster while YouTube stream boots */}
+        <ResilientImage
+          src={activeScene.image}
+          alt="Guru Rahesh Blessing Short"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_28%] animate-ken-burns"
+        />
 
-      <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        {/* Strictly Locked 16:9 Cinema Stage — Width auto-bounded so aspect-video is mathematically exact 16:9 on every screen */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.99 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto aspect-video w-full max-w-[min(100%,calc(76vh*16/9))] overflow-hidden rounded-2xl border border-[#D9A441]/25 bg-[#09090D]"
-        >
-          {/* Ambient 16:9 Short wings synced to active scene (eliminates black pillarbars cleanly) */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeScene.id + '-ambient'}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.65 }}
-              className="pointer-events-none absolute inset-0"
-            >
-              <ResilientImage
-                src={activeScene.image}
-                alt={activeScene.title}
-                className="h-full w-full scale-105 object-cover object-[50%_24%] blur-[14px] brightness-75 animate-ken-burns"
-              />
-            </motion.div>
-          </AnimatePresence>
+        {/* Zoomed Live YouTube Short stretched full-screen edge-to-edge, anchored strictly to keep Guru Rahesh's face centered */}
+        <iframe
+          ref={iframeRef}
+          src={SOURCE_YOUTUBE.heroAutoplayEmbedUrl}
+          title="Guru Rahesh Blessings — Full-Screen Short"
+          className="short-cover-iframe pointer-events-none border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
 
-          {/* Soft vignette over ambient flanks so center Short shines */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-radial from-transparent via-[#070709]/35 to-[#070709]/80"
-          />
+        {/* Subtle golden blessing VFX embers & volumetric light sweep over the full-screen cinema */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-2/5 bg-gradient-to-r from-transparent via-[#D9A441]/14 to-transparent animate-light-sweep"
+        />
+        <VfxCanvasOverlay intensity="cinematic" tone="amber" className="z-10 opacity-70" />
 
-          {/* Live Autoplaying YouTube Short centered inside the exact 16:9 frame — face, golden halo & blessing palm always in view */}
-          <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-            <div className="short-edge-feather relative h-full aspect-[9/16] overflow-hidden">
-              {/* Immediate face-anchored Short poster while iframe mounts */}
-              <ResilientImage
-                src={activeScene.image}
-                alt="Guru Rahesh Blessing Short"
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_24%]"
-              />
-              <iframe
-                ref={iframeRef}
-                src={SOURCE_YOUTUBE.heroAutoplayEmbedUrl}
-                title="Guru Rahesh Blessings — Teaching Short in 16:9"
-                className="relative z-10 h-full w-full scale-[1.14] origin-[50%_28%]"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </div>
-          </div>
+        {/* Subtle top gradient so the fixed navigation header reads crisply */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-[#070709]/85 via-[#070709]/35 to-transparent"
+        />
 
-          {/* Cinematic Golden Blessing VFX Overlay (light sweep + rising golden embers, never obscures face) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-2/5 bg-gradient-to-r from-transparent via-[#D9A441]/16 to-transparent animate-light-sweep"
-          />
-          <VfxCanvasOverlay intensity="cinematic" tone="amber" className="z-10 opacity-75" />
+        {/* Measured bottom contrast scrim leaving Guru Rahesh's face completely clear */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-56 bg-gradient-to-t from-[#070709] via-[#070709]/65 to-transparent"
+        />
 
-          {/* Measured bottom-only scrim leaving upper 72% (face, halo, blessing palm) completely clear */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 bg-gradient-to-t from-[#070709]/95 via-[#070709]/58 to-transparent"
-          />
-
-          {/* Top-Left Minimal Static Caption */}
-          <div className="pointer-events-none absolute top-4 left-5 z-20 hidden sm:flex items-center gap-2 text-xs text-[#F4F1EA]/90">
-            <span className="rounded-md border border-white/12 bg-[#070709]/80 px-3 py-1.5">
-              Guru Rahesh · Blessings Short · 16:9
-            </span>
-          </div>
-
-          {/* Bottom Cinema Overlay: Headline, Animated Blessing Subtitle & Player Controls */}
-          <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col justify-end gap-4 p-5 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-xl">
+        {/* Full-Screen Bottom Cinema Overlay: Headline, Animated Blessing & Controls */}
+        <div className="absolute inset-x-0 bottom-0 z-20 mx-auto max-w-[1380px] px-6 pb-8 sm:pb-10 lg:px-10">
+          <div className="flex flex-col justify-end gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
               <p className="text-xs font-medium tracking-[0.14em] text-[#D9A441]">
                 {activeScene.subtitle} · {activeScene.timestamp}
               </p>
               <h1
-                className="mt-1.5 font-display text-[clamp(1.85rem,3.4vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.015em] text-[#F4F1EA]"
+                className="mt-2 font-display text-[clamp(2.2rem,4.4vw,4rem)] font-medium leading-[1.04] tracking-[-0.015em] text-[#F4F1EA]"
                 style={{ textWrap: 'balance' }}
               >
                 Blessings of Inner Light &amp; Clear Sight
               </h1>
 
-              {/* Animated Blessing Subtitle Line */}
-              <div className="mt-2 min-h-[28px]">
+              {/* Animated Blessing Subtitle */}
+              <div className="mt-2.5 min-h-[30px]">
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={blessingLineIdx}
@@ -202,7 +163,7 @@ export function HeroCinema({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                    className="font-display text-lg italic text-[#E7E2D8] sm:text-xl"
+                    className="font-display text-lg italic text-[#EAE5DC] sm:text-2xl"
                   >
                     “{BLESSING_LINES[blessingLineIdx]}”
                   </motion.p>
@@ -210,12 +171,12 @@ export function HeroCinema({
               </div>
             </div>
 
-            {/* Clean Single-Line Video Controls (Strictly locked to 16:9, no zoom/crop toggle) */}
+            {/* Clean Single-Line Video Controls */}
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handleTogglePlay}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#070709]/85 px-3.5 py-2 text-xs font-medium text-[#F4F1EA] transition-colors hover:border-[#D9A441] hover:text-[#D9A441] cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#070709]/80 px-3.5 py-2 text-xs font-medium text-[#F4F1EA] transition-colors hover:border-[#D9A441] hover:text-[#D9A441] cursor-pointer whitespace-nowrap"
               >
                 {isPlaying ? (
                   <>
@@ -233,7 +194,7 @@ export function HeroCinema({
               <button
                 type="button"
                 onClick={handleToggleMute}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#070709]/85 px-3.5 py-2 text-xs font-medium text-[#F4F1EA] transition-colors hover:border-[#D9A441] hover:text-[#D9A441] cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#070709]/80 px-3.5 py-2 text-xs font-medium text-[#F4F1EA] transition-colors hover:border-[#D9A441] hover:text-[#D9A441] cursor-pointer whitespace-nowrap"
               >
                 {isMuted ? (
                   <>
@@ -251,7 +212,7 @@ export function HeroCinema({
               <button
                 type="button"
                 onClick={handleReplayBlessing}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#070709]/85 px-3.5 py-2 text-xs font-medium text-[#F4F1EA] transition-colors hover:border-[#D9A441] hover:text-[#D9A441] cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#070709]/80 px-3.5 py-2 text-xs font-medium text-[#F4F1EA] transition-colors hover:border-[#D9A441] hover:text-[#D9A441] cursor-pointer whitespace-nowrap"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Replay Blessing</span>
@@ -260,17 +221,19 @@ export function HeroCinema({
               <button
                 type="button"
                 onClick={() => onOpenCinemaLightbox(activeScene.startSeconds)}
-                aria-label="Open fullscreen 16:9 blessing video"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#070709]/85 text-[#F4F1EA] transition-colors hover:border-[#D9A441] hover:text-[#D9A441] cursor-pointer"
+                aria-label="Open cinema lightbox"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-[#070709]/80 text-[#F4F1EA] transition-colors hover:border-[#D9A441] hover:text-[#D9A441] cursor-pointer"
               >
                 <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           </div>
-        </motion.div>
+        </div>
+      </div>
 
-        {/* Below-Video Controls Row aligned with the exact 16:9 cinema container */}
-        <div className="mx-auto mt-5 grid w-full max-w-[min(100%,calc(76vh*16/9))] grid-cols-1 items-center gap-4 lg:grid-cols-12">
+      {/* Below-the-Fold Scene Selector, Primary Actions & Proof Strip */}
+      <div className="mx-auto max-w-[1380px] px-6 py-8 lg:px-10">
+        <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
           {/* 3 Scene Jump Tabs Extracted Directly from the Short */}
           <div
             role="tablist"
@@ -296,7 +259,7 @@ export function HeroCinema({
                     <ResilientImage
                       src={scene.image}
                       alt={scene.title}
-                      className="h-full w-full object-cover object-[50%_22%]"
+                      className="h-full w-full object-cover object-[50%_24%]"
                     />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -343,7 +306,7 @@ export function HeroCinema({
         </div>
 
         {/* Full-Width Proof & Reach Strip */}
-        <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/[0.08] pt-8 sm:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-6 border-t border-white/[0.08] pt-8 sm:grid-cols-4">
           {HERO_METRICS.map((metric) => (
             <div key={metric.label} className="space-y-1">
               <p className="font-display text-3xl font-medium tabular-nums text-[#F4F1EA] sm:text-4xl">

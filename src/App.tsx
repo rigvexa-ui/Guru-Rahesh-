@@ -123,7 +123,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#070709] text-[#F4F1EA]">
       {/* Strict 3-Zone Top Bar Contract (single row, gap-8, no extra pills/badges) */}
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.08] bg-[#070709]/92">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.08] bg-[#070709]/78">
         <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-8 px-6 lg:px-10">
           {/* Zone 1: Single-element brand wordmark */}
           <a
@@ -312,26 +312,15 @@ export default function App() {
               </button>
             </div>
 
-            <div className="relative aspect-video w-full overflow-hidden bg-[#070709]">
-              <img
-                src={lightboxFilm.thumbnail}
-                alt=""
-                aria-hidden="true"
-                referrerPolicy="no-referrer"
-                className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-[50%_24%] blur-[14px] brightness-70"
+            <div className="short-cover-stage relative aspect-video w-full overflow-hidden bg-[#070709]">
+              <iframe
+                src={`${SOURCE_YOUTUBE.lightboxEmbedUrl}&start=${lightboxFilm.startSeconds}`}
+                title={lightboxFilm.title}
+                className="short-cover-iframe border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
               />
-              <div className="relative z-10 flex h-full w-full items-center justify-center">
-                <div className="short-edge-feather h-full aspect-[9/16] overflow-hidden">
-                  <iframe
-                    src={`${SOURCE_YOUTUBE.lightboxEmbedUrl}&start=${lightboxFilm.startSeconds}`}
-                    title={lightboxFilm.title}
-                    className="h-full w-full scale-[1.14] origin-[50%_28%]"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                  />
-                </div>
-              </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 text-sm text-[#C7C2B8]">

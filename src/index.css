@@ -92,21 +92,21 @@
   will-change: transform, opacity;
 }
 
-.short-edge-feather {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 9%,
-    black 91%,
-    transparent 100%
+.short-cover-stage {
+  container-type: size;
+}
+
+.short-cover-iframe {
+  position: absolute;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * 9 / 16));
+  height: max(100cqh, calc(100cqw * 16 / 9));
+  top: clamp(
+    calc(100cqh - max(100cqh, calc(100cqw * 16 / 9))),
+    calc(42cqh - 0.31 * max(100cqh, calc(100cqw * 16 / 9))),
+    0px
   );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 9%,
-    black 91%,
-    transparent 100%
-  );
+  transform: translateX(-50%);
 }
 
 @media (prefers-reduced-motion: reduce) {
